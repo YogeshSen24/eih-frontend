@@ -6,11 +6,11 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/repositories")
+    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/repositories`)
       .then((r) => r.json())
       .then(setRepos)
       .catch((e) => setError(String(e)));
-    fetch("http://localhost:4000/api/organizations")
+    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/organizations`)
       .then((r) => r.json())
       .then(setOrgs)
       .catch((e) => setError(String(e)));
@@ -39,3 +39,5 @@ export default function App() {
     </div>
   );
 }
+
+
