@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-const styles = {
+const styles: any = {
   page: { minHeight: "100vh", background: "#0f172a", color: "#e2e8f0", fontFamily: "Inter, system-ui, sans-serif", margin: 0 },
   header: { padding: "20px 32px", borderBottom: "1px solid #1e293b", display: "flex", alignItems: "center", justifyContent: "space-between" },
   title: { fontSize: 20, fontWeight: 700, margin: 0 },
