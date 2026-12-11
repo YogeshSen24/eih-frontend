@@ -6,13 +6,13 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`${(import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "")}/api/repositories`)
-      .then((r) => r.json())
-      .then(setRepos)
-      .catch((e) => setError(String(e)));
-    fetch(`${(import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "")}/api/organizations`)
-      .then((r) => r.json())
-      .then(setOrgs)
+    const api = (import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "");
+    fetch(`${api}/api/sync`, { method: "POST" })
+      .then(() => Promise.all([
+        fetch(`${api}/api/repositories`).then((r) => r.json()),
+        fetch(`${api}/api/organizations`).then((r) => r.json()),
+      ]))
+      .then(([r, o]) => { setRepos(r); setOrgs(o); })
       .catch((e) => setError(String(e)));
   }, []);
 
@@ -39,6 +39,3 @@ export default function App() {
     </div>
   );
 }
-
-
-
